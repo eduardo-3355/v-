@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Estrelas</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at bottom, #020111, #000);
+      overflow: hidden;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .sky {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+    }
+
+    .special-star {
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      box-shadow: 0 0 10px 4px rgba(255,255,255,0.9);
+      animation: pulse 2s infinite ease-in-out;
+      cursor: pointer;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 0 10px 4px rgba(255,255,255,0.7); }
+      50% { transform: scale(1.4); box-shadow: 0 0 20px 8px rgba(255,255,255,1); }
+      100% { transform: scale(1); box-shadow: 0 0 10px 4px rgba(255,255,255,0.7); }
+    }
+
+    .message {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.7);
+      padding: 20px 30px;
+      border-radius: 12px;
+      font-size: 20px;
+      display: none;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky">
+    <div class="message" id="message">Meu neto, estou sempre olhando por você 
+mesmo de longe meu amor continua aqui ✨⭐
+  </div>
+
+  <script>
+    const sky = document.getElementById('sky');
+    const message = document.getElementById('message');
+
+    // cria estrelas normais
+    for (let i = 0; i < 200; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.opacity = Math.random();
+      sky.appendChild(star);
+    }
+
+    // estrela especial
+    const specialStar = document.createElement('div');
+    specialStar.classList.add('star', 'special-star');
+    specialStar.style.top = '40%';
+    specialStar.style.left = '60%';
+
+    specialStar.addEventListener('click', () => {
+      message.style.display = message.style.display === 'none' ? 'block' : 'none';
+    });
+
+    sky.appendChild(specialStar);
+  </script>
+</body>
+</html>e
